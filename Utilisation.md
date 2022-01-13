@@ -3,6 +3,8 @@ Cette section inclus des exemples d'utilisation de l'intégration. Le projet ne 
 
 # Lovelace / Dashboard
 
+Les exemples qui ont un requis particulier de type "custom:*" nécessite d'installer ces composant. Soit via HACS ou via la méthode manuelle.
+
 ## Intégration donnée d'énergie
 Requis particulier:
 - custom:paper-buttons-row
@@ -108,7 +110,7 @@ Requis particulier:
 - custom:apexcharts-card
 
 Contributeur: 
-* [Arsenicks](https://github.com/arsenicks)
+* [René Jr Purcell (Arsenicks)](https://github.com/arsenicks)
 
 
 Dans ce graphique, vous devrez ajuster les threshold selon votre consommation. Vous pouvez également ajuster la moyenne qui est fait au 5 minutes dans le group_by, duration.
