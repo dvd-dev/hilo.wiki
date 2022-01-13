@@ -7,6 +7,10 @@ Cette section inclus des exemples d'utilisation de l'intégration. Le projet ne 
 Requis particulier:
 - custom:paper-buttons-row
 
+Contributeur: 
+* [Francis Poisson](https://github.com/francispoisson/)
+* [David Vallee Delisle](https://github.com/valleedelisle/)
+
 <details>
   <summary>Capture d'écran</summary>
 
@@ -103,7 +107,11 @@ Requis particulier:
 Requis particulier:
 - custom:apexcharts-card
 
-Dans ce graphique, vous devrez ajuster les tresholds selon votre consommation. Vous pouvez également ajuster la moyenne qui est fait au 5 minutes dans le group_by, duration.
+Contributeur: 
+* [Arsenicks](https://github.com/arsenicks)
+
+
+Dans ce graphique, vous devrez ajuster les threshold selon votre consommation. Vous pouvez également ajuster la moyenne qui est fait au 5 minutes dans le group_by, duration.
 
 <details>
   <summary>Capture d'écran</summary>
@@ -147,4 +155,129 @@ Dans ce graphique, vous devrez ajuster les tresholds selon votre consommation. V
 </details>
 
 
+### Consommation par thermostat
+Requis particulier:
+- custom:apexcharts-card
+
+Contributeur: 
+* [Fox350](https://github.com/Fox350)
+
+Dans ce graphique, vous devrez ajuster les nom des title et entity. Vous pouvez également ajuster les couleurs des lignes et ajouter d'autres thermostat et ajoutant des sections "- type: custom:apexcharts-card".
+
+<details>
+  <summary>Capture d'écran</summary>
+
+![Capture d'écran](https://user-images.githubusercontent.com/78315589/149250304-fc5d24ff-00c4-4b1e-8f51-1bb59888c03f.png)
+
+</details>
+
+<details>
+  <summary>yaml Code</summary>
+
+```
+- type: horizontal-stack
+  cards:
+    - type: custom:apexcharts-card
+      header:
+        show: true
+        title: Chambre principale
+        show_states: true
+        colorize_states: true
+      graph_span: 8h
+      cache: true
+      series:
+        - entity: climate.thermostat_chambre1
+          attribute: current_temperature
+          name: Temperature
+          color: red
+          fill_raw: last
+        - entity: climate.thermostat_chambre1
+          attribute: temperature
+          name: Consigne
+          fill_raw: last
+    - type: custom:apexcharts-card
+      header:
+        show: true
+        title: Chambre 2
+        show_states: true
+        colorize_states: true
+      graph_span: 8h
+      cache: true
+      series:
+        - entity: climate.thermostat_chambre2
+          attribute: current_temperature
+          name: Temperature
+          color: red
+          fill_raw: last
+        - entity: climate.thermostat_chambre2
+          attribute: temperature
+          name: Consigne
+          fill_raw: last
+    - type: custom:apexcharts-card
+      header:
+        show: true
+        title: Chambre 3
+        show_states: true
+        colorize_states: true
+      graph_span: 8h
+      cache: true
+      series:
+        - entity: climate.thermostat_chambre3
+          attribute: current_temperature
+          name: Temperature
+          color: red
+          fill_raw: last
+        - entity: climate.thermostat_chambre3
+          attribute: temperature
+          name: Consigne
+          fill_raw: last
+```
+</details>
+
+
+
+### Liste des consommateurs(sensor) dynamique
+Requis particulier:
+- custom:auto-entities
+
+Contributeur: 
+* [Fox350](https://github.com/Fox350)
+
+Ce graphique dynamique affiche TOUT les sensors qui ont le mot "power" dedans et qui affiche une consommation. S'ils tombent à 0, ils disparaissent de la liste. C'est intéressant pour voir pendant un défi si quelque chose ne fonctionne pas comme prévu.
+
+<details>
+  <summary>Capture d'écran</summary>
+
+![Capture d'écran](https://user-images.githubusercontent.com/78315589/149127305-349d8173-881d-4239-a082-f170399aa2ad.png)
+
+</details>
+
+<details>
+  <summary>yaml Code</summary>
+
+```
+- type: custom:auto-entities
+  card:
+    type: entities
+    title: Plus grand consommateur en temps réel
+    state_color: true
+  filter:
+    include:
+      - domain: sensor
+        entity_id: '*power*'
+    exclude:
+      - state: unavailable
+      - state: unknown
+      - state: '0'
+      - state: '0.0'
+  sort:
+    method: state
+    numeric: true
+    reverse: true
+```
+</details>
+
 # Automatisation
+
+
+# Templates
