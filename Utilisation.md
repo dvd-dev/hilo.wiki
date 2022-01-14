@@ -118,7 +118,7 @@ Dans ce graphique, vous devrez ajuster les threshold selon votre consommation. V
 <details>
   <summary>Capture d'écran</summary>
 
-![Capture d'écran](https://i.imgur.com/Py4gEdi.png)
+![Capture d'écran](https://i.imgur.com/Tor3s8T.png)
 
 </details>
 
@@ -126,33 +126,47 @@ Dans ce graphique, vous devrez ajuster les threshold selon votre consommation. V
   <summary>yaml Code</summary>
 
 ```
-- type: horizontal-stack
-  cards:
-    - type: custom:apexcharts-card
-      header:
-        show: true
-        show_states: true
-      experimental:
-        color_threshold: true
-      graph_span: 12h
-      all_series_config:
-        stroke_width: 4
-      series:
-        - entity: sensor.meter00_power
-          unit: W
-          type: column
-          color_threshold:
-            - value: 0
-              color: cyan
-            - value: 1000
-              color: green
-            - value: 1500
-              color: orange
-            - value: 2500
-              color: red
-          group_by:
-            duration: 5min
-            func: avg
+type: custom:apexcharts-card
+header:
+  show: true
+  show_states: true
+experimental:
+  color_threshold: true
+graph_span: 12h
+all_series_config:
+  stroke_width: 4
+yaxis:
+  - id: kwh
+    decimals: 0
+    apex_config:
+      tickAmount: 4
+  - id: degree
+    opposite: true
+    decimals: 0
+    apex_config:
+      tickAmount: 4
+series:
+  - entity: sensor.meter00_power
+    yaxis_id: kwh
+    unit: W
+    type: column
+    color_threshold:
+      - value: 0
+        color: cyan
+      - value: 1000
+        color: green
+      - value: 1500
+        color: orange
+      - value: 2500
+        color: red
+    group_by:
+      duration: 5min
+      func: avg
+  - entity: sensor.temperature
+    yaxis_id: degree
+    name: Temperature
+    unit: °C
+    type: line
 ```
 </details>
 
