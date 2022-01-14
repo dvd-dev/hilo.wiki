@@ -383,13 +383,17 @@ Contributeur:
 * [FrancoLoco](https://github.com/FrancoLoco)
 
 Résumé du/des template:
+Créer plusieurs sensors par rapport au défi.
+
+Les sensors suivant seront rendu disponible pour afficher dans des dashboard ou utilisé dans des automatisme:
+* defi_hilo_in_progress
+* defi_hilo_allowed_kwh
+* defi_hilo_allowed_cash
+* defi_hilo_used_kwh
+* defi_hilo_used_cash
+* defi_hilo_remaining_cash
+* defi_hilo_predicted_cash
 * defi_hilo_currentdefi_cash
-* 
-* 
-* 
-* 
-* 
-* 
 
 
 <details>
