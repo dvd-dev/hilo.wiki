@@ -287,4 +287,176 @@ Ce graphique dynamique affiche TOUT les sensors qui ont le mot "power" dedans et
 # Automatisation
 
 
+
+### Augmenter le maximum du prochain défi avec une longue phase de préchauffage, AVANT la réelle phase de préchauffage.
+Requis particulier:
+- Créer une scène y ajouter les thermostat et y configurer la consigne désiré sur chacun d'entre eux.
+
+Contributeur: 
+* [René Jr Purcell (Arsenicks)](https://github.com/arsenicks)
+
+But: Phase de pré-chauffage intense 3-4h avant le début de la phase de pré-chauffage de manière à emmagasiner la chaleurs dans les pièces et augmenter le maximum pour le défi et ainsi maximiser la récompense.
+
+Résumé de l'automatisme:
+* Cet automatisme se déclenche à 1h am ou à 13h.
+* Il sera exécuté seulement si le sensor.defi_hilo a pour valeur scheduled, donc lorsqu'il n'y a pas de défi de prévu, il ne s'exécute pas.
+* Lorsque la condition est satisfaite, une scène nommé "defi_hilo_preheat_intense" sera appliqué
+* Une commande est envoyé à un RM4Pro pour envoyer la commande IR(précédemment enregistré) à la thermopompe pour chauffer. La commande est répetté 3 fois avec un délais de 2 secondes car le IR n'est pas parfait et des animaux/personnes peuvent l'obstruer parfois.
+
+<details>
+  <summary>Code YAML</summary>
+
+```
+alias: TEMP - BoostReward DÉFI Hilo - 3-4h avant preheat
+description: ''
+trigger:
+  - platform: time
+    at: '01:00'
+  - platform: time
+    at: '13:00'
+condition:
+  - condition: state
+    entity_id: sensor.defi_hilo
+    state: scheduled
+action:
+  - scene: scene.defi_hilo_preheat_intense_
+  - service: remote.send_command
+    target:
+      device_id: XXXXXXXXXXXXXXXXXXXXXXXXXXXX
+    data:
+      device: thermopompe
+      command: heat25on
+      num_repeats: 3
+      delay_secs: 2
+mode: single
+```
+</details>
+
+### Augmenter le maximum du prochain défi avec une longue phase de préchauffage, AVANT la réelle phase de préchauffage.
+Requis particulier:
+- Créer une scène y ajouter les thermostat et y configurer la consigne désiré sur chacun d'entre eux. Ex. 16 degré
+
+Contributeur: 
+* [René Jr Purcell (Arsenicks)](https://github.com/arsenicks)
+
+But: Baisser les thermostats au maximum pendant la durée du défi
+
+Résumé de l'automatisme:
+* Cet automatisme se déclenche lorsque l'état du sensor.defi_hilo passe de pre_heat à reduction.
+* Dans ce cas une scène nommé "defi_hilo_en_cours_extra_audacieux" sera appliqué.
+* Une commande est envoyé à un RM4Pro pour envoyer la commande IR(précédemment enregistré) à la thermopompe pour s'arrêter. La commande est répetté 3 fois avec un délais de 2 secondes car le IR n'est pas parfait et des animaux/personnes peuvent l'obstruer parfois.
+
+<details>
+  <summary>Code YAML</summary>
+
+```
+alias: TEMP - DÉFI Hilo en cours Extra audacieux
+description: ''
+trigger:
+  - platform: state
+    entity_id: sensor.defi_hilo
+    from: pre_heat
+    to: reduction
+condition: []
+action:
+  - scene: scene.defi_hilo_en_cours_extra_audacieux
+  - service: remote.send_command
+    target:
+      device_id: XXXXXXXXXXXXXXXXXXXX
+    data:
+      device: thermopompe
+      command: heat25off
+      num_repeats: 3
+      delay_secs: 2
+mode: single
+```
+</details>
+
 # Templates
+
+
+### Augmenter le maximum du prochain défi avec une longue phase de préchauffage, AVANT la réelle phase de préchauffage.
+Requis particulier:
+- Une version récente du component Hilo.
+
+Contributeur: 
+* [FrancoLoco](https://github.com/FrancoLoco)
+
+Résumé du/des template:
+* defi_hilo_currentdefi_cash
+* 
+* 
+* 
+* 
+* 
+* 
+
+
+<details>
+  <summary>Code YAML</summary>
+
+```
+sensor:
+  - platform: template
+    sensors:
+      defi_hilo_in_progress:
+        friendly_name: Défi Hilo en cours?
+        value_template: "{{ is_state('sensor.defi_hilo', 'appreciation') or is_state('sensor.defi_hilo', 'pre_heat') or is_state('sensor.defi_hilo', 'reduction') }}"
+
+      defi_hilo_allowed_kwh:
+        unit_of_measurement: "kWh"
+        friendly_name: Limite max defi
+        value_template: "{{ state_attr('sensor.defi_hilo', 'next_events')[0]['allowed_kWh'] }}"
+
+      defi_hilo_allowed_cash:
+        friendly_name: Montant max defi
+        unit_of_measurement: "$"
+        value_template: "{{ (state_attr('sensor.defi_hilo', 'next_events')[0]['allowed_kWh'] * 0.55) | round(2) }}"
+
+      defi_hilo_used_kwh:
+        friendly_name: kWh utilise defi
+        unit_of_measurement: "kWh"
+        value_template: "{{ state_attr('sensor.defi_hilo', 'next_events')[0]['used_kWh']}}"
+
+      defi_hilo_used_cash:
+        friendly_name: Montant utilise defi
+        unit_of_measurement: "$"
+        value_template: "{{ (state_attr('sensor.defi_hilo', 'next_events')[0]['used_kWh'] * 0.55) | round(2) }}"
+
+      defi_hilo_remaining_cash:
+        friendly_name: Montant restant defi
+        unit_of_measurement: "$"
+        value_template: "{{(( state_attr('sensor.defi_hilo', 'next_events')[0]['allowed_kWh'] - state_attr('sensor.defi_hilo', 'next_events')[0]['used_kWh']) * 0.55) | round(2) }}"
+
+      defi_hilo_predicted_cash:
+        friendly_name: Montant total predit defi
+        unit_of_measurement: "$"
+        value_template: >
+          {% set debutdefi = as_timestamp(state_attr('sensor.defi_hilo', 'next_events')[0]['phases']['reduction_start']) %}
+          {% set maintenant =  (now().timestamp()) %}
+          {% set delta = ((maintenant - debutdefi)) // 60 | float %}
+          {% if delta <= 0  %}
+          {% set delta = 1 %}
+          {%endif %}
+          {% if delta >= 240  %}
+          {% set delta = 240 %}
+          {%endif %}
+          {%set predicteduse = (1/(delta/ 240 )) * float(states('sensor.defi_hilo_used_kwh'),0) %}
+          {{((float(states('sensor.defi_hilo_allowed_kwh'),0) - predicteduse) * 0.55)  | round(2) }}
+
+      defi_hilo_currentdefi_cash:
+        friendly_name: Montant accumule estime defi
+        unit_of_measurement: "$"
+        value_template: >
+          {% set debutdefi = as_timestamp(state_attr('sensor.defi_hilo', 'next_events')[0]['phases']['reduction_start']) %}
+          {% set maintenant =  (now().timestamp()) %}
+          {% set delta = ((maintenant - debutdefi) // 60) +1 | int %}
+          {% if delta <= 0  %}
+          {% set delta = 1 %}
+          {%endif %}
+          {% if delta >= 240  %}
+          {% set delta = 240 %}
+          {%endif %}
+          {{ (delta/ 240 * ((float(states('sensor.defi_hilo_allowed_kwh'),0) - ((1/(delta/ 240 ) * float(states('sensor.defi_hilo_used_kwh'),0)))) * 0.55))  | round(2) }}
+```
+</details>
