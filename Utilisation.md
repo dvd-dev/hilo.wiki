@@ -157,6 +157,9 @@ Dans ce graphique, vous devrez ajuster les threshold selon votre consommation. V
 </details>
 
 
+***
+
+
 ### Consommation par thermostat
 Requis particulier:
 - custom:apexcharts-card
@@ -236,6 +239,8 @@ Dans ce graphique, vous devrez ajuster les nom des title et entity. Vous pouvez 
 ```
 </details>
 
+
+***
 
 
 ### Liste des consommateurs(sensor) dynamique
