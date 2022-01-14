@@ -118,7 +118,7 @@ Dans ce graphique, vous devrez ajuster les threshold selon votre consommation. V
 <details>
   <summary>Capture d'écran</summary>
 
-![Capture d'écran](https://i.imgur.com/diL9NjS.png)
+![Capture d'écran](https://i.imgur.com/Py4gEdi.png)
 
 </details>
 
