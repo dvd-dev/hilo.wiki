@@ -284,11 +284,14 @@ Ce graphique dynamique affiche TOUT les sensors qui ont le mot "power" dedans et
 ```
 </details>
 
+
 # Automatisation
 
 
+***
 
-### Augmenter le maximum du prochain défi avec une longue phase de préchauffage, AVANT la réelle phase de préchauffage.
+
+### Augmenter le maximum du prochain défi.
 Requis particulier:
 - Créer une scène y ajouter les thermostat et y configurer la consigne désiré sur chacun d'entre eux.
 
@@ -332,7 +335,9 @@ mode: single
 ```
 </details>
 
-### Augmenter le maximum du prochain défi avec une longue phase de préchauffage, AVANT la réelle phase de préchauffage.
+***
+
+### Abaisser la consigne de chauffage après défi
 Requis particulier:
 - Créer une scène y ajouter les thermostat et y configurer la consigne désiré sur chacun d'entre eux. Ex. 16 degré
 
@@ -372,10 +377,12 @@ mode: single
 ```
 </details>
 
+
 # Templates
 
 
-### Augmenter le maximum du prochain défi avec une longue phase de préchauffage, AVANT la réelle phase de préchauffage.
+### Créer plusieurs sensors relié au défi.
+
 Requis particulier:
 - Une version récente du component Hilo.
 
