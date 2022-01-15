@@ -486,6 +486,19 @@ sensor:
 ```
 </details>
 
+# Ajout des appareils dans HomeKit
+
+Dans la configuration de HassBridge (au niveau des integration), c'est possible de sélectionner ce que HomeAssisstant enverra à Homekit. 
+Dans la premiere fenêtre, on choisi "sensor" et dans la deuxième fenêtre on peut choisir d'ajouter ou exclure des entités.
+![Capture d’écran, le 2022-01-06 à 09 07 18](https://user-images.githubusercontent.com/44727542/148396798-b6dd5a53-6c9b-4366-a99f-9cc6d161bc4b.png)
+![Capture d’écran, le 2022-01-06 à 09 17 19](https://user-images.githubusercontent.com/44727542/148396800-cfcc19e7-bb59-4028-b730-c2b5e21f30a4.png)
+
+Attention ça peux devenir bordélique rapidement.
+
+Ensuite dans Homekit, on devrait y retrouver les sensor ou appareils.
+
+C'est conseiller de placer la "passerelle virtuelle" de Home Assistant dans une "fausse pièce" dans Home Kit. Les appareils vont s'y retrouver.
+
 # Optimisation manuelle
 
 Bien que vous recevrez quand même vos récompenses d'Hilo lorsque vous gérez vous même chacune des phases, c'est important de considérer les faits suivants:
