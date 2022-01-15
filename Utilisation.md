@@ -312,31 +312,31 @@ Requis particulier:
 Contributeur: 
 * [René Jr Purcell (Arsenicks)](https://github.com/arsenicks)
 
-But: Phase de pré-chauffage intense 3-4h avant le début de la phase de pré-chauffage de manière à emmagasiner la chaleurs dans les pièces et augmenter le maximum pour le défi et ainsi maximiser la récompense.
+But: Phase de pré-chauffage de manière à emmagasiner la chaleurs dans les pièces et augmenter le maximum pour le défi et ainsi maximiser la récompense.
 
 Résumé de l'automatisme:
-* Cet automatisme se déclenche à 1h am ou à 13h.
+* Cet automatisme se déclenche à 4h am ou à 11h am.
 * Il sera exécuté seulement si le sensor.defi_hilo a pour valeur scheduled, donc lorsqu'il n'y a pas de défi de prévu, il ne s'exécute pas.
-* Lorsque la condition est satisfaite, une scène nommé "defi_hilo_preheat_intense" sera appliqué
+* Lorsque la condition est satisfaite, une scène nommé "defi_hilo_preheat" sera appliqué
 * Une commande est envoyé à un RM4Pro pour envoyer la commande IR(précédemment enregistré) à la thermopompe pour chauffer. La commande est répetté 3 fois avec un délais de 2 secondes car le IR n'est pas parfait et des animaux/personnes peuvent l'obstruer parfois.
 
 <details>
   <summary>Code YAML</summary>
 
 ```
-alias: TEMP - BoostReward DÉFI Hilo - 3-4h avant preheat
+alias: TEMP - PréHeat DÉFI Hil
 description: ''
 trigger:
   - platform: time
-    at: '01:00'
+    at: '04:00'
   - platform: time
-    at: '13:00'
+    at: '11:00'
 condition:
   - condition: state
     entity_id: sensor.defi_hilo
     state: scheduled
 action:
-  - scene: scene.defi_hilo_preheat_intense_
+  - scene: scene.defi_hilo_preheat
   - service: remote.send_command
     target:
       device_id: XXXXXXXXXXXXXXXXXXXXXXXXXXXX
