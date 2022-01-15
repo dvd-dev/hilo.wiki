@@ -12,8 +12,6 @@ Requis particulier:
 Contributeur: 
 * [Francis Poisson](https://github.com/francispoisson/)
 * [David Vallee Delisle](https://github.com/valleedelisle/)
-* [arsenicks](https://github.com/arsenicks/)
-* [FrancoLoco](https://github.com/FrancoLoco/)
 
 <details>
   <summary>Capture d'écran</summary>
