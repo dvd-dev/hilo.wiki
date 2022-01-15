@@ -305,7 +305,7 @@ Ce graphique dynamique affiche TOUT les sensors qui ont le mot "power" dedans et
 ***
 
 
-### Augmenter le maximum du prochain défi.
+### Pré-chauffer avant le prochain défi.
 Requis particulier:
 - Créer une scène y ajouter les thermostat et y configurer la consigne désiré sur chacun d'entre eux.
 
