@@ -415,7 +415,11 @@ Les sensors suivant seront rendu disponible pour afficher dans des dashboard ou 
 * defi_hilo_remaining_cash
 * defi_hilo_predicted_cash
 * defi_hilo_currentdefi_cash
-
+* defi_hilo_avg_cash
+* defi_hilo_date_heure_next
+* defi_hilo_date_heure_last
+* defi_hilo_nb_defi_planifies
+* defi_hilo_nb_defi_completes
 
 <details>
   <summary>Code YAML</summary>
@@ -483,6 +487,28 @@ sensor:
           {% set delta = 240 %}
           {%endif %}
           {{ (delta/ 240 * ((float(states('sensor.defi_hilo_allowed_kwh'),0) - ((1/(delta/ 240 ) * float(states('sensor.defi_hilo_used_kwh'),0)))) * 0.55))  | round(2) }}
+
+      defi_hilo_avg_cash:
+        friendly_name: Montant moyen defi
+        unit_of_measurement: '$'
+        value_template: "{{ (float(states('sensor.recompenses_hilo'), 0) / float(states('sensor.defi_hilo_nb_defi_completes'), 0)) | round(2) }}"
+        
+      defi_hilo_date_heure_next:
+        friendly_name: Defi Hilo prochain moment
+        value_template: "{{state_attr('sensor.defi_hilo','next_events')[0]['phases']['reduction_start'] | timestamp_local }}"
+        
+      defi_hilo_date_heure_last:
+        friendly_name: Defi Hilo moment le plus loin
+        value_template: "{{state_attr('sensor.defi_hilo','next_events')[state_attr('sensor.defi_hilo', 'next_events') | length -1]['phases']['reduction_start'] | timestamp_local }}"
+        
+      defi_hilo_nb_defi_planifies:
+        friendly_name: Nb de defis Hilo planifies
+        value_template: "{{state_attr('sensor.defi_hilo', 'next_events') | length }}"
+        
+      defi_hilo_nb_defi_completes:
+        friendly_name: Nb de defis Hilo completes saison actuelle
+        value_template: "{{state_attr('sensor.recompenses_hilo', 'history')[0]['events'] | length}}"
+
 ```
 </details>
 
