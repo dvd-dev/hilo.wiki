@@ -391,7 +391,888 @@ mode: single
 ```
 </details>
 
+### Gestion du défi par Node-Red
 
+<details>
+  <summary>Code JSON à importer</summary>
+```
+[
+    {
+        "id": "15df69096d73137f",
+        "type": "subflow",
+        "name": "Store current temperature",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 260,
+                "y": 100,
+                "wires": [
+                    {
+                        "id": "010a7f3c1f81c4d4"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 840,
+                "y": 100,
+                "wires": [
+                    {
+                        "id": "010a7f3c1f81c4d4",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "phase",
+                "type": "str",
+                "value": ""
+            }
+        ],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "010a7f3c1f81c4d4",
+        "type": "function",
+        "z": "15df69096d73137f",
+        "name": "Store current temperature",
+        "func": "phase = env.get(\"phase\");\nfor (const [ key, value ] of Object.entries(msg.states)) {\n    if (key.startsWith(\"climate.thermostat\")) {\n        if (parseFloat(value.attributes.temperature) >= parseFloat(msg.states[\"input_number.auto_climate_threshold\"].state)) {\n            global.set(phase + \".\" + key, parseFloat(value.attributes.temperature));\n        }\n   }\n}\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 590,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "132662309edd5344",
+        "type": "subflow",
+        "name": "Restore temperature",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 320,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "109e3fe7ab32a823"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 760,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "109e3fe7ab32a823",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "phase",
+                "type": "str",
+                "value": ""
+            }
+        ],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "109e3fe7ab32a823",
+        "type": "function",
+        "z": "132662309edd5344",
+        "name": "Restore original temperature",
+        "func": "phase = env.get(\"phase\");\nmsg.payload = [];\nfor (const [ key, value ] of Object.entries(global.get(phase + \".climate\"))) {\n  msg.payload.push({new_temp: parseFloat(value), thermostat: \"climate.\" + key})\n}\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b802b35cdaea7755",
+        "type": "subflow",
+        "name": "Set low temperature",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 600,
+                "y": 120,
+                "wires": [
+                    {
+                        "id": "e1b02875ce96e7fb"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 1000,
+                "y": 120,
+                "wires": [
+                    {
+                        "id": "e1b02875ce96e7fb",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "phase",
+                "type": "str",
+                "value": ""
+            }
+        ],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "e1b02875ce96e7fb",
+        "type": "function",
+        "z": "b802b35cdaea7755",
+        "name": "Set low temperature",
+        "func": "msg.payload = [];\nphase = env.get(\"phase\");\n\nfor (const [ key, value ] of Object.entries(global.get(phase + \".climate\"))) {\n  min_value = Math.max(value - msg.states[\"input_number.auto_climate_reduction\"].state, 17)\n  msg.payload.push({new_temp: parseFloat(min_value), thermostat: \"climate.\" + key})\n}\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "74b05496d83ac642",
+        "type": "subflow",
+        "name": "Check away",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "0d7198f3c895a6bb"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 500,
+                "y": 60,
+                "wires": [
+                    {
+                        "id": "0d7198f3c895a6bb",
+                        "port": 0
+                    }
+                ]
+            },
+            {
+                "x": 500,
+                "y": 120,
+                "wires": [
+                    {
+                        "id": "0d7198f3c895a6bb",
+                        "port": 1
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99",
+        "outputLabels": [
+            "We're away",
+            "We're home"
+        ]
+    },
+    {
+        "id": "0d7198f3c895a6bb",
+        "type": "switch",
+        "z": "74b05496d83ac642",
+        "name": "Check away",
+        "property": "states[\"input_boolean.away_mode\"].state",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "on",
+                "vt": "str"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 290,
+        "y": 80,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "7ba3b0276c9ecb25",
+        "type": "subflow",
+        "name": "Temperature adjust",
+        "info": "",
+        "category": "",
+        "in": [
+            {
+                "x": 40,
+                "y": 120,
+                "wires": [
+                    {
+                        "id": "e2fcd03a48603baf"
+                    },
+                    {
+                        "id": "559286e3191669ef"
+                    }
+                ]
+            }
+        ],
+        "out": [],
+        "env": [],
+        "meta": {},
+        "color": "#DDAA99"
+    },
+    {
+        "id": "e2fcd03a48603baf",
+        "type": "split",
+        "z": "7ba3b0276c9ecb25",
+        "name": "",
+        "splt": "\\n",
+        "spltType": "str",
+        "arraySplt": 1,
+        "arraySpltType": "len",
+        "stream": false,
+        "addname": "",
+        "x": 190,
+        "y": 80,
+        "wires": [
+            [
+                "9fd385ccc529bf18"
+            ]
+        ]
+    },
+    {
+        "id": "9fd385ccc529bf18",
+        "type": "api-call-service",
+        "z": "7ba3b0276c9ecb25",
+        "name": "Set temperature",
+        "server": "07108f66d0e2da5f",
+        "version": 3,
+        "debugenabled": true,
+        "service_domain": "climate",
+        "service": "set_temperature",
+        "entityId": "{{ payload.thermostat }}",
+        "data": "{ \"temperature\": payload.new_temp }",
+        "dataType": "jsonata",
+        "mergecontext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "x": 400,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9a13adeaad6da8c8",
+        "type": "api-call-service",
+        "z": "7ba3b0276c9ecb25",
+        "name": "Notify me",
+        "server": "07108f66d0e2da5f",
+        "version": 3,
+        "debugenabled": true,
+        "service_domain": "notify",
+        "service": "mobile_app_pixel_4a",
+        "entityId": "",
+        "data": "{'title': \"Setting temperature\", 'message': msg.notification }",
+        "dataType": "jsonata",
+        "mergecontext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "x": 560,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "559286e3191669ef",
+        "type": "function",
+        "z": "7ba3b0276c9ecb25",
+        "name": "Convert new temperatures to string",
+        "func": "payload = \"\"\nmsg.payload.forEach(function(m){\n    payload += m.thermostat + \": \" + m.new_temp + \"\\r\\n\";\n})\nmsg.notification = payload\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 160,
+        "wires": [
+            [
+                "9a13adeaad6da8c8"
+            ]
+        ]
+    },
+    {
+        "id": "f6b9fd2ba5761ed0",
+        "type": "server-state-changed",
+        "z": "c2396addea5b319e",
+        "name": "Defi Hilo - Pre Heat",
+        "server": "07108f66d0e2da5f",
+        "version": 3,
+        "exposeToHomeAssistant": false,
+        "haConfig": [
+            {
+                "property": "name",
+                "value": ""
+            },
+            {
+                "property": "icon",
+                "value": ""
+            }
+        ],
+        "entityidfilter": "sensor.defi_hilo",
+        "entityidfiltertype": "exact",
+        "outputinitially": false,
+        "state_type": "str",
+        "haltifstate": "pre_heat",
+        "halt_if_type": "str",
+        "halt_if_compare": "is",
+        "outputs": 2,
+        "output_only_on_state_change": true,
+        "for": 0,
+        "forType": "num",
+        "forUnits": "minutes",
+        "ignorePrevStateNull": true,
+        "ignorePrevStateUnknown": true,
+        "ignorePrevStateUnavailable": true,
+        "ignoreCurrentStateUnknown": true,
+        "ignoreCurrentStateUnavailable": true,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "eventData"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "triggerId"
+            },
+            {
+                "property": "states",
+                "propertyType": "msg",
+                "value": "homeassistant.hass.states",
+                "valueType": "global"
+            }
+        ],
+        "x": 290,
+        "y": 640,
+        "wires": [
+            [
+                "be6ae55cd242d858"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "9102960a487b1353",
+        "type": "server-state-changed",
+        "z": "c2396addea5b319e",
+        "name": "Defi Hilo - Reduction",
+        "server": "07108f66d0e2da5f",
+        "version": 3,
+        "exposeToHomeAssistant": false,
+        "haConfig": [
+            {
+                "property": "name",
+                "value": ""
+            },
+            {
+                "property": "icon",
+                "value": ""
+            }
+        ],
+        "entityidfilter": "sensor.defi_hilo",
+        "entityidfiltertype": "exact",
+        "outputinitially": false,
+        "state_type": "str",
+        "haltifstate": "reduction",
+        "halt_if_type": "str",
+        "halt_if_compare": "is",
+        "outputs": 2,
+        "output_only_on_state_change": true,
+        "for": 0,
+        "forType": "num",
+        "forUnits": "minutes",
+        "ignorePrevStateNull": true,
+        "ignorePrevStateUnknown": true,
+        "ignorePrevStateUnavailable": true,
+        "ignoreCurrentStateUnknown": true,
+        "ignoreCurrentStateUnavailable": true,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "eventData"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "triggerId"
+            },
+            {
+                "property": "message",
+                "propertyType": "msg",
+                "value": "Attention un défi Hilo est sur le point de commencer",
+                "valueType": "str"
+            },
+            {
+                "property": "states",
+                "propertyType": "msg",
+                "value": "homeassistant.hass.states",
+                "valueType": "global"
+            }
+        ],
+        "x": 290,
+        "y": 720,
+        "wires": [
+            [
+                "a1d70f5b91f5bc2f",
+                "0c6abac254ed30dd"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "f1fa932f47472f56",
+        "type": "server-state-changed",
+        "z": "c2396addea5b319e",
+        "name": "Defi Hilo - Recovery",
+        "server": "07108f66d0e2da5f",
+        "version": 3,
+        "exposeToHomeAssistant": false,
+        "haConfig": [
+            {
+                "property": "name",
+                "value": ""
+            },
+            {
+                "property": "icon",
+                "value": ""
+            }
+        ],
+        "entityidfilter": "sensor.defi_hilo",
+        "entityidfiltertype": "exact",
+        "outputinitially": false,
+        "state_type": "str",
+        "haltifstate": "recovery",
+        "halt_if_type": "str",
+        "halt_if_compare": "is",
+        "outputs": 2,
+        "output_only_on_state_change": true,
+        "for": 0,
+        "forType": "num",
+        "forUnits": "minutes",
+        "ignorePrevStateNull": true,
+        "ignorePrevStateUnknown": true,
+        "ignorePrevStateUnavailable": true,
+        "ignoreCurrentStateUnknown": true,
+        "ignoreCurrentStateUnavailable": true,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "eventData"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "triggerId"
+            },
+            {
+                "property": "states",
+                "propertyType": "msg",
+                "value": "homeassistant.hass.states",
+                "valueType": "global"
+            },
+            {
+                "property": "message",
+                "propertyType": "msg",
+                "value": "Le défi Hilo est terminé.",
+                "valueType": "str"
+            }
+        ],
+        "x": 290,
+        "y": 800,
+        "wires": [
+            [
+                "ae84636e2d59f2bc",
+                "99059089b0d2fcb3"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "62a30be2096b8849",
+        "type": "subflow:7ba3b0276c9ecb25",
+        "z": "c2396addea5b319e",
+        "name": "",
+        "env": [],
+        "x": 1350,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "4c7e4e14aafae44f",
+        "type": "function",
+        "z": "c2396addea5b319e",
+        "name": "Set recovery temperature",
+        "func": "msg.payload = [];\nfor (const [ key, value ] of Object.entries(global.get(\"before_pre_heat.climate\"))) {\n  min_value = Math.min(parseFloat(value) + parseFloat(msg.states[\"input_number.auto_climate_recovery\"].state), 25)\n  msg.payload.push({new_temp: parseFloat(min_value), thermostat: \"climate.\" + key})\n}\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 780,
+        "wires": [
+            [
+                "62a30be2096b8849",
+                "69fc88d5b03020a8"
+            ]
+        ]
+    },
+    {
+        "id": "ae84636e2d59f2bc",
+        "type": "subflow:74b05496d83ac642",
+        "z": "c2396addea5b319e",
+        "name": "",
+        "env": [],
+        "x": 570,
+        "y": 780,
+        "wires": [
+            [],
+            [
+                "4c7e4e14aafae44f",
+                "4f83cdbe19481a67"
+            ]
+        ]
+    },
+    {
+        "id": "be6ae55cd242d858",
+        "type": "function",
+        "z": "c2396addea5b319e",
+        "name": "Generate payload",
+        "func": "msg.payload = [];\nfor (const [ key, value ] of Object.entries(global.get(\"before_pre_heat.climate\"))) {\n  msg.payload.push({new_temp:  parseFloat(value) + parseFloat(msg.states[\"input_number.auto_climate_pre_heat\"].state)  / parseFloat(2), thermostat: \"climate.\" + key})\n}\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 950,
+        "y": 620,
+        "wires": [
+            [
+                "62a30be2096b8849"
+            ]
+        ]
+    },
+    {
+        "id": "a1d70f5b91f5bc2f",
+        "type": "subflow:b802b35cdaea7755",
+        "z": "c2396addea5b319e",
+        "name": "",
+        "env": [
+            {
+                "name": "phase",
+                "value": "before_pre_heat",
+                "type": "str"
+            }
+        ],
+        "x": 660,
+        "y": 680,
+        "wires": [
+            [
+                "62a30be2096b8849",
+                "69fc88d5b03020a8"
+            ]
+        ]
+    },
+    {
+        "id": "7d4929089f05b561",
+        "type": "subflow:132662309edd5344",
+        "z": "c2396addea5b319e",
+        "name": "",
+        "env": [
+            {
+                "name": "phase",
+                "value": "before_pre_heat",
+                "type": "str"
+            }
+        ],
+        "x": 1060,
+        "y": 820,
+        "wires": [
+            [
+                "62a30be2096b8849"
+            ]
+        ]
+    },
+    {
+        "id": "ab26232241ff6d64",
+        "type": "server-state-changed",
+        "z": "c2396addea5b319e",
+        "name": "Defi Hilo - Appreciation",
+        "server": "07108f66d0e2da5f",
+        "version": 3,
+        "exposeToHomeAssistant": false,
+        "haConfig": [
+            {
+                "property": "name",
+                "value": ""
+            },
+            {
+                "property": "icon",
+                "value": ""
+            }
+        ],
+        "entityidfilter": "sensor.defi_hilo",
+        "entityidfiltertype": "exact",
+        "outputinitially": false,
+        "state_type": "str",
+        "haltifstate": "appreciation",
+        "halt_if_type": "str",
+        "halt_if_compare": "is",
+        "outputs": 2,
+        "output_only_on_state_change": true,
+        "for": 0,
+        "forType": "num",
+        "forUnits": "minutes",
+        "ignorePrevStateNull": true,
+        "ignorePrevStateUnknown": true,
+        "ignorePrevStateUnavailable": true,
+        "ignoreCurrentStateUnknown": true,
+        "ignoreCurrentStateUnavailable": true,
+        "outputProperties": [
+            {
+                "property": "payload",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "entityState"
+            },
+            {
+                "property": "data",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "eventData"
+            },
+            {
+                "property": "topic",
+                "propertyType": "msg",
+                "value": "",
+                "valueType": "triggerId"
+            },
+            {
+                "property": "states",
+                "propertyType": "msg",
+                "value": "homeassistant.hass.states",
+                "valueType": "global"
+            }
+        ],
+        "x": 300,
+        "y": 560,
+        "wires": [
+            [
+                "6c72a2387cb2f486"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "6c72a2387cb2f486",
+        "type": "subflow:15df69096d73137f",
+        "z": "c2396addea5b319e",
+        "name": "",
+        "env": [
+            {
+                "name": "phase",
+                "value": "before_pre_heat",
+                "type": "str"
+            }
+        ],
+        "x": 650,
+        "y": 560,
+        "wires": [
+            [
+                "3061107dac54f7ae"
+            ]
+        ]
+    },
+    {
+        "id": "3061107dac54f7ae",
+        "type": "function",
+        "z": "c2396addea5b319e",
+        "name": "Generate payload",
+        "func": "msg.payload = [];\nfor (const [ key, value ] of Object.entries(global.get(\"before_pre_heat.climate\"))) {\n  msg.payload.push({new_temp:  parseFloat(value) + parseFloat(msg.states[\"input_number.auto_climate_pre_heat\"].state), thermostat: \"climate.\" + key})\n}\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 930,
+        "y": 560,
+        "wires": [
+            [
+                "62a30be2096b8849"
+            ]
+        ]
+    },
+    {
+        "id": "99059089b0d2fcb3",
+        "type": "api-call-service",
+        "z": "c2396addea5b319e",
+        "name": "Turn on Chauffe-Eau",
+        "server": "07108f66d0e2da5f",
+        "version": 3,
+        "debugenabled": false,
+        "service_domain": "switch",
+        "service": "turn_on",
+        "entityId": "switch.switch_chauffe_eau",
+        "data": "",
+        "dataType": "jsonata",
+        "mergecontext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "x": 600,
+        "y": 820,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0c6abac254ed30dd",
+        "type": "api-call-service",
+        "z": "c2396addea5b319e",
+        "name": "Turn off Chauffe-Eau",
+        "server": "07108f66d0e2da5f",
+        "version": 3,
+        "debugenabled": false,
+        "service_domain": "switch",
+        "service": "turn_off",
+        "entityId": "switch.switch_chauffe_eau",
+        "data": "",
+        "dataType": "jsonata",
+        "mergecontext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "x": 660,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4f83cdbe19481a67",
+        "type": "delay",
+        "z": "c2396addea5b319e",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "25",
+        "timeoutUnits": "minutes",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 850,
+        "y": 820,
+        "wires": [
+            [
+                "7d4929089f05b561"
+            ]
+        ]
+    },
+    {
+        "id": "07108f66d0e2da5f",
+        "type": "server",
+        "name": "hass",
+        "version": 1,
+        "legacy": false,
+        "addon": false,
+        "rejectUnauthorizedCerts": false,
+        "ha_boolean": "y|yes|true|on|home|open",
+        "connectionDelay": true,
+        "cacheJson": true
+    }
+]
+```
+</details>
 # Templates
 
 
