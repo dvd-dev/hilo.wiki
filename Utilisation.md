@@ -256,20 +256,27 @@ Dans ce graphique, vous devrez ajuster les nom des title et entity. Vous pouvez 
 
 ***
 
+## Cartes Lovelace
 
-### Liste des consommateurs(sensor) dynamique
+
+### Affichage des statistiques des défis de la saison en cours
 Requis particulier:
-- custom:auto-entities
+- Aucun
 
 Contributeur: 
-* [Fox350](https://github.com/Fox350)
+* [Rémi Métivier (RayLation)](https://github.com/RayLation)
 
-Ce graphique dynamique affiche TOUT les sensors qui ont le mot "power" dedans et qui affiche une consommation. S'ils tombent à 0, ils disparaissent de la liste. C'est intéressant pour voir pendant un défi si quelque chose ne fonctionne pas comme prévu.
+
+Permet d'afficher les stats de la saison en cours.
+Ne sont pas inclus:
+* Les défis en cours ou planifiés
+* Les défis récemment terminés (le temps qu'ils soient disponibles dans Hilo)
 
 <details>
   <summary>Capture d'écran</summary>
 
-![Capture d'écran](https://user-images.githubusercontent.com/78315589/149127305-349d8173-881d-4239-a082-f170399aa2ad.png)
+![image](https://user-images.githubusercontent.com/92007174/216785403-16c6b1d1-55e0-4529-a885-b4e48646decc.png)
+
 
 </details>
 
@@ -277,26 +284,50 @@ Ce graphique dynamique affiche TOUT les sensors qui ont le mot "power" dedans et
   <summary>yaml Code</summary>
 
 ```
-- type: custom:auto-entities
-  card:
-    type: entities
-    title: Plus grand consommateur en temps réel
-    state_color: true
-  filter:
-    include:
-      - domain: sensor
-        entity_id: '*power*'
-    exclude:
-      - state: unavailable
-      - state: unknown
-      - state: '0'
-      - state: '0.0'
-  sort:
-    method: state
-    numeric: true
-    reverse: true
+type: markdown
+content: >-
+  {%- set defis = state_attr('sensor.recompenses_hilo','history')[0].events %}
+
+  {%- set recompense =
+  state_attr('sensor.recompenses_hilo','history')[0].totalReward %}
+
+
+  <ha-alert alert-type="success">
+
+
+  Nb de défis: {{defis|count}}
+
+  Récompense totale: {{"%.2f"|format(recompense) }}$
+
+  Récompense moyenne: {{"%.2f"|format(recompense/(defis|count))}}$
+
+
+  </ha-alert>
+               
+       # |     Date     | Plage | Prime
+      ----------------------------------
+  {%- set nb_defis = range(0, defis | count, 1) %}
+
+  {%- for i in nb_defis %}
+    {%- set date = state_attr('sensor.recompenses_hilo','history')[0].events[i].phases.reduction_start %}  
+    {%- if (state_attr('sensor.recompenses_hilo','history')[0].events[i].period =="am") %}
+      {%- set period = "Matin" %}
+    {%- else %}
+      {%- set period = "Soir " %}
+    {%- endif %}
+    {%- set allowed_kWh = state_attr('sensor.recompenses_hilo','history')[0].events[i].allowed_kWh %}
+    {%- set used_kWh = state_attr('sensor.recompenses_hilo','history')[0].events[i].used_kWh %}
+    {%- set recompense = (allowed_kWh - used_kWh) *0.55 %}
+      {{"%2.2i"|format(i+1)}} | {{date.timestamp() | timestamp_custom('%b %d (%a)')}} | {{period}} | {{"%.2f"|format(recompense) }}$
+  {%- endfor %}
+      ----------------------------------
+title: Stats Hilo
+
 ```
 </details>
+
+
+
 
 
 # Automatisation
