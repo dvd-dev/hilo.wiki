@@ -272,6 +272,11 @@ Ne sont pas inclus:
 * Les défis en cours ou planifiés
 * Les défis récemment terminés (le temps qu'ils soient disponibles dans Hilo)
 
+Instructions:
+1. Ajouter une carte, rechercher type de carte "manuel"
+1. Tout supprimer du code par défaut
+1. Copier le code YAMl tel quel, en gardant tout le formatage tel quel
+
 <details>
   <summary>Capture d'écran</summary>
 
