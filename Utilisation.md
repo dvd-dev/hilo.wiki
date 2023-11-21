@@ -1468,7 +1468,7 @@ sensor:
       defi_hilo_nb_defi_planifies:
         friendly_name: Nb de defis Hilo planifies
         value_template: >
-            {% if state_attr('sensor.defi_hilo', 'next_events') | length  > 1 %}
+            {% if state_attr('sensor.defi_hilo', 'next_events') | length  > 0 %}
             {{state_attr('sensor.defi_hilo', 'next_events') | length }}
             {% else%}
             {{'0'}}
