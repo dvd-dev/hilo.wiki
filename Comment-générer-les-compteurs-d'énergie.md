@@ -22,5 +22,6 @@ Ensuite, pour configurer le tableau de bord Énergie, aller dans Paramètres, pu
 
 
 Pour ajouter la consommation électrique de votre domicile, les deux capteurs suivants (attention à l'icône, elle est importante):
+
 ![image](https://github.com/dvd-dev/hilo/assets/108159253/444e1181-abd2-43c9-bedc-b1b8b556279a)
 
