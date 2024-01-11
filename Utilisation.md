@@ -318,7 +318,7 @@ content: >-
 	  <td align=center>{{ "%2.2i"|format(loop.index) }}</td>
 	  <td align=center>{{ event.phases.reduction_start.timestamp() | timestamp_custom('%b %d (%a)') }}</td>
 	  <td align=center>{{ "Matin" if (event.period =="am") else "Soir" }}</td>
-	  <td align=center>{{ "%.2f"|format(event.allowed_kWh) }}</td> 
+	  <td align=center>{{ "%2i.2"|format(event.allowed_kWh) }}</td> 
 	  <td align=center>{{ "%2i.2"|format(event.used_kWh) }}</td>
 	  <td align=center>{{ "%.2f"|format((event.allowed_kWh - event.used_kWh) *0.55) }}$</td>
 	  </tr>
