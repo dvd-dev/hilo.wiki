@@ -280,7 +280,8 @@ Instructions:
 <details>
   <summary>Capture d'écran</summary>
 
-![image](https://user-images.githubusercontent.com/92007174/216785403-16c6b1d1-55e0-4529-a885-b4e48646decc.png)
+![image](https://github.com/dvd-dev/hilo/assets/92007174/5e0e852d-5a8e-4604-85dd-82a90aaadf07)
+
 
 
 </details>
@@ -291,42 +292,39 @@ Instructions:
 ```
 type: markdown
 content: >-
-  {%- set defis = state_attr('sensor.recompenses_hilo','history')[0].events %}
+  {% set data = state_attr('sensor.recompenses_hilo','history')[0] %}
 
-  {%- set recompense =
-  state_attr('sensor.recompenses_hilo','history')[0].totalReward %}
+  <h2><center>Saison  {{data.season}}-{{data.season + 1}}</center></h2>
 
+  <ha-alert alert-type="success"><h3>
+	Nb de défis: {{data.events | count}}<br>
+	Récompense totale: {{"%.2f" | format(data.totalReward) }}$<br>
+	Récompense moyenne: {{"%.2f" | format(data.totalReward /(data.events | count)) }}$
+  </h3></ha-alert>      
+  <br>
 
-  <ha-alert alert-type="success">
+  <table width=100%>
+	<tr>
+	  <th>#</th>
+	  <th>Date</th>
+	  <th>Plage</th>
+	  <th>Alloué</th>
+	  <th>Utilisé</th>
+	  <th>Prime</th>
+	</tr>  
 
+	{%- for event in data.events -%}    
+	  <tr>
+	  <td align=center>{{ "%2.2i"|format(loop.index) }}</td>
+	  <td align=center>{{ event.phases.reduction_start.timestamp() | timestamp_custom('%b %d (%a)') }}</td>
+	  <td align=center>{{ "Matin" if (event.period =="am") else "Soir" }}</td>
+	  <td align=center>{{ "%.2f"|format(event.allowed_kWh) }}</td> 
+	  <td align=center>{{ "%2i.2"|format(event.used_kWh) }}</td>
+	  <td align=center>{{ "%.2f"|format((event.allowed_kWh - event.used_kWh) *0.55) }}$</td>
+	  </tr>
+	{%- endfor -%}
 
-  Nb de défis: {{defis|count}}
-
-  Récompense totale: {{"%.2f"|format(recompense) }}$
-
-  Récompense moyenne: {{"%.2f"|format(recompense/(defis|count))}}$
-
-
-  </ha-alert>
-               
-       # |     Date     | Plage | Prime
-      ----------------------------------
-  {%- set nb_defis = range(0, defis | count, 1) %}
-
-  {%- for i in nb_defis %}
-    {%- set date = state_attr('sensor.recompenses_hilo','history')[0].events[i].phases.reduction_start %}  
-    {%- if (state_attr('sensor.recompenses_hilo','history')[0].events[i].period =="am") %}
-      {%- set period = "Matin" %}
-    {%- else %}
-      {%- set period = "Soir " %}
-    {%- endif %}
-    {%- set allowed_kWh = state_attr('sensor.recompenses_hilo','history')[0].events[i].allowed_kWh %}
-    {%- set used_kWh = state_attr('sensor.recompenses_hilo','history')[0].events[i].used_kWh %}
-    {%- set recompense = (allowed_kWh - used_kWh) *0.55 %}
-      {{"%2.2i"|format(i+1)}} | {{date.timestamp() | timestamp_custom('%b %d (%a)')}} | {{period}} | {{"%.2f"|format(recompense) }}$
-  {%- endfor %}
-      ----------------------------------
-title: Stats Hilo
+  </table>
 
 ```
 </details>
