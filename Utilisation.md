@@ -291,40 +291,40 @@ Instructions:
 
 ```
 type: markdown
-content: >-
+content: |-
   {% set data = state_attr('sensor.recompenses_hilo','history')[0] %}
 
-  <h2><center>Saison  {{data.season}}-{{data.season + 1}}</center></h2>
-
+  <h2><center>Saison  {{data.season}}-{{data.season + 1}}</center></h2>  
   <ha-alert alert-type="success"><h3>
-	Nb de défis: {{data.events | count}}<br>
-	Récompense totale: {{"%.2f" | format(data.totalReward) }}$<br>
-	Récompense moyenne: {{"%.2f" | format(data.totalReward /(data.events | count)) }}$
+    Nb de défis: {{data.events | count}}<br>
+    Récompense totale: {{"%.2f" | format(data.totalReward) }}$<br>
+    Récompense moyenne: {{"%.2f" | format(data.totalReward /(data.events | count)) }}$
   </h3></ha-alert>      
   <br>
 
   <table width=100%>
-	<tr>
-	  <th>#</th>
-	  <th>Date</th>
-	  <th>Plage</th>
-	  <th>Alloué</th>
-	  <th>Utilisé</th>
-	  <th>Prime</th>
-	</tr>  
+    <tr>
+      <th>#</th>
+      <th>Date</th>
+      <th>Plage</th>
+      <th>Alloué</th>
+      <th>Utilisé</th>
+      <th>Prime</th>
+    </tr>  
 
-	{%- for event in data.events -%}    
-	  <tr>
-	  <td align=center>{{ "%2.2i"|format(loop.index) }}</td>
-	  <td align=center>{{ event.phases.reduction_start.timestamp() | timestamp_custom('%b %d (%a)') }}</td>
-	  <td align=center>{{ "Matin" if (event.period =="am") else "Soir" }}</td>
-	  <td align=center>{{ "%2i.2"|format(event.allowed_kWh) }}</td> 
-	  <td align=center>{{ "%2i.2"|format(event.used_kWh) }}</td>
-	  <td align=center>{{ "%.2f"|format((event.allowed_kWh - event.used_kWh) *0.55) }}$</td>
-	  </tr>
-	{%- endfor -%}
+    {%- for event in data.events -%}    
+      <tr>
+      <td align=center>{{ "%2.2i"|format(loop.index) }}</td>
+      <td align=center>{{ event.phases.reduction_start.timestamp() | timestamp_custom('%b %d (%a)') }}</td>
+      <td align=center>{{ "Matin" if (event.period =="am") else "Soir" }}</td>
+      <td align=center>{{ "%2i.2"|format(event.allowed_kWh) }}</td> 
+      <td align=center>{{ "%2i.2"|format(event.used_kWh) }}</td>
+      <td align=center>{{ "%.2f"|format((event.allowed_kWh - event.used_kWh) *0.55) }}$</td>
+      </tr>
+    {%- endfor -%}
 
   </table>
+
 
 ```
 </details>
