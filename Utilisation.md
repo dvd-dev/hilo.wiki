@@ -70,11 +70,11 @@ Contributeur:
           style:
             button:
               color: |-
-                {% if states(config.entity) | int > 1000 %}
+                {% if states(config.entity) | int(0) > 1000 %}
                   yellow
-                {% elif states(config.entity) | int > 1500 %}
+                {% elif states(config.entity) | int(0) > 1500 %}
                   orange
-                {% elif states(config.entity) | int > 2000 %}
+                {% elif states(config.entity) | int(0) > 2000 %}
                   red
                 {% else%}
                   green
@@ -88,9 +88,9 @@ Contributeur:
           style:
             button:
               color: |-
-                {% if states(config.entity) | float > 0.07 %}
+                {% if states(config.entity) | float(0) > 0.07 %}
                   yellow
-                {% elif states(config.entity) | float > 0.1 %}
+                {% elif states(config.entity) | float(0) > 0.1 %}
                   red
                 {% else%}
                   green
