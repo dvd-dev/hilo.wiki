@@ -1448,11 +1448,23 @@ sensor:
             {% else%}
             {{0}}
             {% endif %}
-
+           
       defi_hilo_avg_cash:
         friendly_name: Montant moyen defi
         unit_of_measurement: '$'
-        value_template: "{{ (float(states('sensor.recompenses_hilo'), 0) / float(states('sensor.defi_hilo_nb_defi_completes'), 1)) | round(2) }}"            
+        value_template: >
+          {% if state_attr('sensor.recompenses_hilo', 'history') | count > 0 %}  
+            {% set recompense = states('sensor.recompenses_hilo') | float %}
+            {% set nbdefis = states('sensor.defi_hilo_nb_defi_completes') | float %}
+            {% if nbdefis > 0 %}
+              {% set moyenne = (recompense / nbdefis) | round(2) %}
+              {{"%.2f" | format(moyenne)}}
+              {% else %}
+                {{0}}
+              {% endif %}
+          {% else %}
+            {{0}}
+          {% endif %}
         
       defi_hilo_date_heure_next:
         friendly_name: Defi Hilo prochain moment
@@ -1483,22 +1495,32 @@ sensor:
         
       defi_hilo_nb_defi_completes:
         friendly_name: Nb de defis Hilo completes saison actuelle
-        value_template: "{{state_attr('sensor.recompenses_hilo', 'history')[0]['events'] | length}}"
+        value_template: >
+            {% if state_attr('sensor.recompenses_hilo', 'history') | length  > 0 %}
+            {{state_attr('sensor.recompenses_hilo', 'history')[0]['events'] | length}}
+            {% else%}
+            {{'0'}}
+            {% endif %}
 
       electricity_cost_today:
         friendly_name: Cout electricite aujourd'hui
         unit_of_measurement: 'CAD'
-        unique_id: 3017014c-d089-11ec-9d64-0242ac120028
         value_template: >
+            {% if state_attr('sensor.defi_hilo', 'next_events') | length  > 0 %}
             {{ "%.2f"|format(1.15*(float(states.sensor.hilo_energy_total_low.state, 0) *    float(states.sensor.hilo_rate_low.state, 0) +    float(states.sensor.hilo_energy_total_medium.state, 0) *   float(states.sensor.hilo_rate_medium.state, 0) + 0.435))  | round(2)}}
-
-
+            {% else%}
+            {{'0'}}
+            {% endif %} 
 
       electricity_kwh_today_consomme:
         friendly_name: kWh electricite aujourd'hui consomme
         unit_of_measurement: 'kWh'
         value_template: >
+            {% if state_attr('sensor.defi_hilo', 'next_events') | length  > 0 %}
             {{ float(states.sensor.hilo_energy_total_low.state, 0) +    float(states.sensor.hilo_energy_total_medium.state, 0) }}
+            {% else%}
+            {{'0'}}
+            {% endif %} 
 
 ```
 </details>
