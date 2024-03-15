@@ -45,7 +45,7 @@ Pour le capteur hilo_energy_total_daily low, sélectionner le capteur de "rate" 
  
 ![image](https://github.com/dvd-dev/hilo/assets/108159253/013579b0-c80a-40e1-a2c5-3401107b19e4)
 
-Pour le capteur hilo_energy_total_daily meidum, sélectionner le capteur de "rate" suivant
+Pour le capteur hilo_energy_total_daily medium, sélectionner le capteur de "rate" suivant
  
 ![image](https://github.com/dvd-dev/hilo/assets/108159253/87aed173-4bfe-4553-8174-d59ba571618f)
 
