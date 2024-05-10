@@ -6,6 +6,10 @@ D'abord, il faut s'assurer que la ligne ```utility_meter:```
 
 Se trouve dans votre fichier ```configuration.yaml```
 
+# Note importante
+
+HA n'offrira la possibilité d'ajouter que les compteurs qui ont déjà accumulés du data. Ceux qui sont à 0kWh n'apparaîtront pas dans la liste.
+
 # Configuration Intégration Hilo
 
 Ensuite, lors de votre configuration initiale, cocher la case "Générer compteurs de consommation électrique"
