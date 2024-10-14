@@ -18,3 +18,12 @@ Q: During the initial setup, I get an error 400:
 Unknown error while logging into Hilo: 400, message='Bad Request', url=URL('https://hilodirectoryb2c.b2clogin.com/hilodirectoryb2c.onmicrosoft.com/oauth2/v2.0/token?p=B2C_1A_B2C_1_PasswordFlow')
 ```
 A: Delete the `hilo_state.yaml` file under the `/config` folder.
+
+Q: Quelles sont les périodes d'ancrage et de pointe?
+
+| Période    | Hilo        | Crédit hivernaux |
+|------------|-------------|------------------|
+| Ancrage AM | 01:00-04:00 | 01:00-04:00      |
+| Pointe AM  | 06:00-10:00 | 06:00-09:00      |
+| Ancrage PM | 12:00-15:00 | 11:00-14:00      |
+| Pointe PM  | 16:00-20:00 | 17:00-21:00      |
