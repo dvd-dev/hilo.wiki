@@ -26,4 +26,4 @@ Q: Quelles sont les périodes d'ancrage et de pointe?
 | Ancrage AM | 01:00-04:00 | 01:00-04:00      |
 | Pointe AM  | 06:00-10:00 | 06:00-09:00      |
 | Ancrage PM | 12:00-15:00 | 11:00-14:00      |
-| Pointe PM  | 16:00-20:00 | 17:00-21:00      |
+| Pointe PM  | 17:00-21:00 | 16:00-20:00      |
