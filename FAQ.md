@@ -33,3 +33,13 @@ Delete the `hilo_state.yaml` file under the `/config` folder.
 
 The following configuration will allow you to have energy meters for all your thermostats, has the scan time set to the shortest possible time and will have the challenge sensor state turn to "appreciation" during anchor times automatically.
 <img width="629" alt="image" src="https://github.com/user-attachments/assets/6aaf2cf6-a12e-4ddb-b406-1061cbf1025c">
+
+## What are the possible hilo challenge sensor states?
+
+    - off: no ongoing or scheduled challenge
+    - scheduled: A challenge is scheduled, details in the next_events extra attribute
+    - pre_cold: optional phase to cool further before appreciation
+    - appreciation: optional phase to pre-heat more before challenge
+    - pre_heat: Currently in the pre-heat phase
+    - reduction or on: Challenge is currently active, heat is lowered
+    - recovery: Challenge is completed, we're reheating.
