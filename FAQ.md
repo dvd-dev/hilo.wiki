@@ -10,7 +10,7 @@ You can try to power off/on the hilo hub. If this doesn't work Contact Hilo, thi
 We need to rely on unique names for entities. This is how we generate their unique ids. You can't have 2 lights
    named Light. See issue #11
 
-## Even after enabling the option "Generate only total meters for each devices" I still see low and medium devices in the energy dashboard.\
+## Even after enabling the option "Generate only total meters for each devices" I still see low and medium devices in the energy dashboard.
 You have to remove the old sensor. Go to Configuration -> Individual devices and remove the *_low and *_medium devices.
 
 ## During the initial setup, I get an error 400:
