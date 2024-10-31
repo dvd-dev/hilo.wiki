@@ -1,7 +1,7 @@
 Voici une liste de question fréquentes
 
 ## Je ne vois aucune donnée ou lecture? 
-Essayez de redémarrer votre passerelle, ça fonctionne souvent. Si ça ne fonctionne pas ouvrir un "issue.
+Essayez de redémarrer votre passerelle, ça fonctionne souvent. Si ça ne fonctionne pas ouvrir un "issue".
 
 ## Quand il y a un défi, Hilo n'arrive pas à voir ma consommation.
 Redémarrer votre passerrelle, sinon contacter Hilo, c'est peut-être de leur côté. Voir issue #15.
