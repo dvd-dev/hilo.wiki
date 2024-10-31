@@ -36,10 +36,10 @@ The following configuration will allow you to have energy meters for all your th
 
 ## What are the possible hilo challenge sensor states?
 
-    - off: no ongoing or scheduled challenge
-    - scheduled: A challenge is scheduled, details in the next_events extra attribute
-    - pre_cold: optional phase to cool further before appreciation
-    - appreciation: optional phase to pre-heat more before challenge
-    - pre_heat: Currently in the pre-heat phase
-    - reduction or on: Challenge is currently active, heat is lowered
-    - recovery: Challenge is completed, we're reheating.
+* off: no ongoing or scheduled challenge
+* scheduled: A challenge is scheduled, details in the next_events extra attribute
+* pre_cold: optional phase to cool further before appreciation
+* appreciation: optional phase to pre-heat more before challenge
+* pre_heat: Currently in the pre-heat phase
+* reduction or on: Challenge is currently active, heat is lowered
+* recovery: Challenge is completed, we're reheating.
