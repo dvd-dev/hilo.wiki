@@ -27,3 +27,9 @@ Delete the `hilo_state.yaml` file under the `/config` folder.
 | Peak AM  | 06:00-10:00 | 06:00-09:00      |
 | Anchor PM | 12:00-15:00 | 11:00-14:00      |
 | Peak PM  | 17:00-21:00 | 16:00-20:00      |
+
+
+## Do you have any recommended settings?
+
+The following configuration will allow you to have energy meters for all your thermostats, has the scan time set to the shortest possible time and will have the challenge sensor state turn to "appreciation" during anchor times automatically.
+<img width="629" alt="image" src="https://github.com/user-attachments/assets/6aaf2cf6-a12e-4ddb-b406-1061cbf1025c">
