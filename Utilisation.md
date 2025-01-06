@@ -324,7 +324,7 @@ content: |-
         <td align=center>{{ "Matin" if (event.period =="am") else "Soir" }}</td>
         <td align=center>{{ "%.1f"|format(event.allowed_kWh) }}</td> 
         <td align=center>{{ "%.1f"|format(event.used_kWh) }}</td>      
-        <td align=center>{{ "%.2f"|format(max(0,event.allowed_kWh - event.used_kWh) * 0.55) }}$</td>
+        <td align=center>{{ "%.2f"|format(max(0,max(0,event.allowed_kWh - event.used_kWh) * 0.55 - 0.01)) }}$</td>
         </tr>
       {%- endfor -%}
 
