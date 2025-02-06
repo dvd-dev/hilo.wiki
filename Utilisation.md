@@ -303,7 +303,8 @@ content: |-
     <ha-alert alert-type="success"><h3>
       Nb de défis: {{data.events | count}}<br>
       Récompense totale: {{"%.2f" | format(data.totalReward) }}$<br>
-      Récompense moyenne: {{"%.2f" | format(data.totalReward /(data.events | count)) }}$
+      Récompense moyenne: {{"%.2f" | format(data.totalReward /(data.events | count)) }}$<br>
+      Récompense inscription: {{"%.2f" | format(state_attr('sensor.recompenses_hilo','history') | sum(attribute='totalReward')) }}$
     </h3></ha-alert>      
     <br>
 
