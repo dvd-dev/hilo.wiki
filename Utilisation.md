@@ -340,7 +340,264 @@ content: |-
 </details>
 
 
+***
 
+### Défis Hilo à venir
+Requis particulier:
+- custom:stack in card
+- custom:decluttering card
+- custom:mushroom
+- custom:card-mod
+
+Contributeurs: 
+* [JoRouss](https://github.com/JoRouss)
+* Idée originale de Max
+
+<details>
+  <summary>Capture d'écran</summary>
+
+![Carte](https://github.com/user-attachments/assets/b1da96a0-c008-4e25-8151-2258268f0207)
+
+
+</details>
+
+Instructions:
+1. Pacer le code suivant dans le `Raw configuration editor` de votre dashboard, à la ligne 1, avant tout le reste:
+
+<details>
+  <summary>Code YAML - Raw configuration editor</summary>
+
+Pour accéder au `Raw configuration editor`, sur votre dashboard en haut à droite: Edit -> ... -> Raw configuration editor
+
+```
+decluttering_templates:
+  defi_hilo_card:
+    card:
+      type: conditional
+      conditions:
+        - condition: numeric_state
+          entity: sensor.defi_hilo_count
+          above: '[[id]]'
+      card:
+        type: custom:stack-in-card
+        mode: vertical
+        card_mod:
+          style: |
+            ha-card {
+              border-radius:0px;
+              border-style: solid none none none;
+            }
+        cards:
+          - type: markdown
+            content: >
+              {% set defi = state_attr('sensor.defi_hilo','next_events')[[[id]]]
+              %}
+
+              {% set date =
+              as_timestamp(defi.phases.preheat_start)|timestamp_custom("%d")|int
+              %} {% set weekday =
+              as_timestamp(defi.phases.preheat_start)|timestamp_custom("%w") %}
+              {% set jour = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi',
+              'Vendredi', 'Samedi'][int(weekday)] %} {% set dateToday =
+              as_timestamp(now())|timestamp_custom("%d")|int %}
+
+              {% if dateToday == date %}
+                {% set descriptif = "Aujourd'hui" %}
+              {% elif date - dateToday == 1 %}
+                {% set descriptif = "Demain" %}
+              {% else %}
+                {% set descriptif = jour + " " + date %}
+              {% endif %}
+
+              ## {{descriptif}} {{defi.period.upper()}}
+            card_mod:
+              style: |
+                ha-card {
+                  border-radius:0px;
+                  border-style: none;
+                }
+          - type: custom:stack-in-card
+            mode: horizontal
+            card_mod:
+              style: |
+                ha-card {
+                  border-radius:0px;
+                  border-style: none;
+                }
+            cards:
+              - type: custom:decluttering-card
+                template: defi_hilo_phase_card
+                variables:
+                  - id: '[[id]]'
+                  - phase_state_name: appreciation
+                  - phase_attributes_name: appreciation
+                  - primary: Boost
+                  - icon: mdi:lightning-bolt
+              - type: custom:decluttering-card
+                template: defi_hilo_phase_card
+                variables:
+                  - id: '[[id]]'
+                  - phase_state_name: pre_heat
+                  - phase_attributes_name: preheat
+                  - primary: Pré-Défi
+                  - icon: mdi:timer-sand
+              - type: custom:decluttering-card
+                template: defi_hilo_phase_card
+                variables:
+                  - id: '[[id]]'
+                  - phase_state_name: reduction
+                  - phase_attributes_name: reduction
+                  - primary: Défi
+                  - icon: mdi:power-plug-off
+              - type: custom:decluttering-card
+                template: defi_hilo_phase_card
+                variables:
+                  - id: '[[id]]'
+                  - phase_state_name: recovery
+                  - phase_attributes_name: recovery
+                  - primary: Reprise
+                  - icon: mdi:restart
+  defi_hilo_phase_card:
+    default:
+      - id: 0
+      - phase_state_name: appreciation
+      - phase_attributes_name: appreciation
+      - primary: Ancrage
+      - icon: mdi:anchor
+      - entity: sensor.defi_hilo
+    card:
+      type: custom:mushroom-template-card
+      entity: '[[entity]]'
+      icon: '[[icon]]'
+      primary: '[[primary]]'
+      multiline_secondary: true
+      layout: vertical
+      tap_action:
+        action: more-info
+      card_mod:
+        style:
+          .: |
+            ha-card {
+              border-radius:0px;
+              border-style: none;
+            }
+            mushroom-shape-icon {
+              {% if is_state('[[entity]]', '[[phase_state_name]]') %}
+              animation: dropshadow-change 2s linear infinite;
+              {% endif %}
+            }
+            @keyframes dropshadow-change {
+              0% { filter: drop-shadow(0px 0px 2px rgba(0, 0, 0, 0)); }
+              50% { filter: drop-shadow(0px 0px 8px green); }
+              100% { filter: drop-shadow(0px 0px 2px rgba(0, 0, 0, 0)); }
+            }
+      secondary: >-
+        {%- set phaseStart =
+        as_timestamp(state_attr(entity,'next_events')[[[id]]]['phases']['[[phase_attributes_name]]_start'])
+        -%} {%- set phaseEnd =
+        as_timestamp(state_attr(entity,'next_events')[[[id]]]['phases']['[[phase_attributes_name]]_end'])
+        -%} {%- set remainingTimeStart = phaseStart - as_timestamp(now()) -%}
+        {%- set remainingTimeEnd = phaseEnd - as_timestamp(now()) -%}
+
+        {%- if remainingTimeStart > 0 %} {{ phaseStart |
+        timestamp_custom("%-Hh") }} à {{ phaseEnd | timestamp_custom("%-Hh") }}
+
+        ⏱︎ {{ (phaseStart - as_timestamp(now())) | timestamp_custom("%-Hh%M",
+        false) }} {%- elif remainingTimeEnd > 0 %} {{ phaseStart |
+        timestamp_custom("%-Hh") }} à {{ phaseEnd | timestamp_custom("%-Hh") }}
+
+        ⏱︎ {{ (phaseEnd - as_timestamp(now())) | timestamp_custom("%-Hh%M",
+        false) }} {%- else %} Complété! {%- endif -%}
+      icon_color: >-
+        {%- set phaseStart =
+        as_timestamp(state_attr(entity,'next_events')[[[id]]]['phases']['[[phase_attributes_name]]_start'])
+        -%} {%- set phaseEnd =
+        as_timestamp(state_attr(entity,'next_events')[[[id]]]['phases']['[[phase_attributes_name]]_end'])
+        -%} {%- set remainingTimeStart = phaseStart - as_timestamp(now()) -%}
+        {%- set remainingTimeEnd = phaseEnd - as_timestamp(now()) -%}
+
+        {%- if (remainingTimeStart <= 0) and (remainingTimeEnd > 0) -%}
+          green
+        {%- endif -%}
+      badge_icon: >-
+        {% if
+        as_timestamp(state_attr(entity,'next_events')[[[id]]]['phases']['[[phase_attributes_name]]_end'])
+        - as_timestamp(now()) <= 0 %}
+          mdi:check-bold
+        {% endif %}
+      badge_color: green
+```
+</details>
+
+2. Ajouter le `Template sensor` suivant:
+
+<details>
+  <summary>Code YAML - Template sensor</summary>
+
+Placer le code suivant dans votre `configuration.yaml`, sous `template:`
+
+```
+- sensor:
+  - name: "Defi Hilo Count"
+    unique_id: defi_hilo_count
+    state: >
+      {{ state_attr('sensor.defi_hilo','next_events')|length }}
+```
+
+
+</details>
+
+3. Ajouter la carte:
+
+<details>
+  <summary>Code YAML - Carte</summary>
+
+```
+type: custom:stack-in-card
+mode: vertical
+title: ❄️⚡Défis Hilo à venir⚡❄️
+card_mod:
+  style: |
+    ha-card {
+      {% if states('sensor.defi_hilo_count')|int > 0 %}
+      animation: dropshadow-change 2s linear infinite
+      {% endif %}
+    }
+
+    @keyframes dropshadow-change {
+      0% { filter: drop-shadow(0px 0px 2px rgba(0, 0, 0, 0)); }
+      50% { filter: drop-shadow(0px 0px 8px cyan); }
+      100% { filter: drop-shadow(0px 0px 2px rgba(0, 0, 0, 0)); }
+    }
+cards:
+  - type: markdown
+    visibility:
+      - condition: numeric_state
+        entity: sensor.defi_hilo_count
+        below: 1
+    content: |
+      ### Aucun défi annoncé!
+    card_mod:
+      style: |
+        ha-card {
+          border-radius:0px;
+          border-style: none;
+        }
+  - type: custom:decluttering-card
+    template: defi_hilo_card
+    variables:
+      - id: 0
+  - type: custom:decluttering-card
+    template: defi_hilo_card
+    variables:
+      - id: 1
+  - type: custom:decluttering-card
+    template: defi_hilo_card
+    variables:
+      - id: 2
+```
+
+</details>
 
 
 # Automatisation
