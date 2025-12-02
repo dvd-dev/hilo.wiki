@@ -21,13 +21,14 @@ Delete the `hilo_state.yaml` file under the `/config` folder.
 
 ## When are the anchor and peak periods?
 
-| Period    | Hilo        | Winter Credit |
-|------------|-------------|------------------|
-| Anchor AM | 01:00-04:00 | 01:00-04:00      |
-| Peak AM  | 06:00-10:00 | 06:00-09:00      |
-| Anchor PM | 12:00-15:00 | 11:00-14:00      |
-| Peak PM  | 17:00-21:00 | 16:00-20:00      |
-
+| Période    | Hilo / Winter Credits|
+|------------|-------------|
+| Anchor AM | 01:00-04:00 |
+| Preheating AM | 04:00-06:00 | 
+| Peak AM  | 06:00-10:00 |
+| Anchor PM | 12:00-14:00 |
+| Preheating PM | 14:00-16:00 |
+| Peak PM  | 16:00-20:00 |
 
 ## Do you have any recommended settings?
 
