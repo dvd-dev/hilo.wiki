@@ -1,6 +1,6 @@
 Le détail des prochains défis sont données dans le sensor 'defi_hilo'. 
 
-Le state du défi hilo peut être : 
+L'état du défi hilo peut être : 
 - 'off' : rien n'est prévu et aucun défi en cour
 - 'scheduled' : Un défi est prévu dans le future, mais il n'est pas encore actif
 - 'pre_cold' : si une valeur de pre_cold est défini dans la configuration, pre_cold peut être utilisé pour refroidir la maison avant la phase `appreciation`
