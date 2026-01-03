@@ -22,7 +22,7 @@ Home Assistant will only offer the ability to add meters that have **already acc
 
 Next, during the initial configuration, check the box **"Generate electricity consumption meters"**.
 
-![image](https://github.com/dvd-dev/hilo/assets/108159253/de8276f6-cb20-499e-ad40-66e4daffaee0)
+<img width="241" height="124" alt="image" src="https://github.com/user-attachments/assets/f62c4023-131b-42d3-963f-3f0ab381bbeb" />
 
 The entities will be created automatically.
 
@@ -30,18 +30,19 @@ The entities will be created automatically.
 
 It is possible that a unit-of-measurement issue may occur during creation. If this happens, go to the **"Developer Tools"** menu, then to **"Statistics"**.
 
-![image](https://github.com/dvd-dev/hilo/assets/108159253/5abf5852-47f4-4e92-a469-ce3bcd917022)
+<img width="618" height="110" alt="image" src="https://github.com/user-attachments/assets/8dea8ccb-f6d8-4de2-92d3-a3af9f5f93fd" />
 
-If needed, click **"Fix"** on the faulty sensors.
+If needed, click **"Fix issue"** on the faulty sensors.
 
-![image](https://github.com/dvd-dev/hilo/assets/108159253/8c616ef3-9746-403c-97b6-9658ad577c3c)
+<img width="163" height="46" alt="image" src="https://github.com/user-attachments/assets/456daa67-70b9-41c4-b529-d96a6e2472f6" />
 
 # Displaying Statistics in the Energy Dashboard
 
 Next, to configure the Energy dashboard, go to **Settings**, then **Dashboards**, and finally **Energy**.
 
-![image](https://github.com/dvd-dev/hilo/assets/108159253/22ac3cd3-251a-495b-bd4b-2cd1668b9b8d)
-![image](https://github.com/dvd-dev/hilo/assets/108159253/49d2d392-ba8d-454a-9748-5e481d7aed8d)
+<img width="1099" height="813" alt="image" src="https://github.com/user-attachments/assets/d19c93dc-5d99-4d5a-af0b-ab3c31813afa" />
+
+<img width="1076" height="692" alt="image" src="https://github.com/user-attachments/assets/b1a8a2da-e7f9-4a11-beb0-76f567ba5d6d" />
 
 To add your home’s electricity consumption, use the following two sensors (meter or lightning icon depending on the version):
 
