@@ -46,7 +46,7 @@ Next, to configure the Energy dashboard, go to **Settings**, then **Dashboards**
 
 To add your home’s electricity consumption, use the following two sensors (meter or lightning icon depending on the version):
 
-![image](https://github.com/dvd-dev/hilo/assets/108159253/444e1181-abd2-43c9-bedc-b1b8b556279a)
+<img width="531" height="356" alt="image" src="https://github.com/user-attachments/assets/7151ee1a-cd77-4c23-bbab-821dbd91b872" />
 
 # Using Cost Sensors
 
