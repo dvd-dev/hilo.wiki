@@ -20,14 +20,14 @@ Supprimer le fichier `hilo_state.yaml` dans le dossier `/config` .
 
 ## Quelles sont les périodes d'ancrage et de pointe?
 
-| Période    | Hilo / Crédits Hivernaux|
-|------------|-------------|
-| Ancrage AM | 01:00-04:00 |
-| Préchauffage AM | 04:00-06:00 | 
-| Pointe AM  | 06:00-10:00 |
-| Ancrage PM | 12:00-14:00 |
-| Préchauffage PM | 14:00-16:00 |
-| Pointe PM  | 16:00-20:00 |
+| Période    | Hilo / Crédits Hivernaux| Hilo / Flex D|
+|------------|-------------|-------------|
+| Ancrage AM | 01:00-04:00 | N/A|
+| Pré-chauffage AM | 04:00-06:00 | 01:00-06:00
+| Peak AM  | 06:00-10:00 | 06:00-10:00 | 
+| Ancrage PM | 12:00-14:00 | N/A|
+| Pré-chauffage PM | 14:00-16:00 | 14:00-16:00 |
+| Peak PM  | 16:00-20:00 | 16:00-20:00 |
 
 
 ## Avez-vous une configuration recommandée?
