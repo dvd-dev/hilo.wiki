@@ -297,13 +297,14 @@ content: |-
   set data = state_attr('sensor.recompenses_hilo','history')[0] 
 
   %}
+  {% set nb_defis = data.events | count %}
   {% if data is defined %}
 
     <h2><center>Saison  {{data.season}}-{{data.season + 1}}</center></h2>  
     <ha-alert alert-type="success"><h3>
-      Nb de défis: {{data.events | count}}<br>
+      Nb de défis: {{nb_defis}}<br>
       Récompense totale: {{"%.2f" | format(data.totalReward) }}$<br>
-      Récompense moyenne: {{"%.2f" | format(data.totalReward /(data.events | count)) }}$<br>
+      Récompense moyenne: {{ "%.2f" | format(data.totalReward / nb_defis) if nb_defis > 0 else '0.00' }}$<br>
       Récompense inscription: {{"%.2f" | format(state_attr('sensor.recompenses_hilo','history') | sum(attribute='totalReward')) }}$
     </h3></ha-alert>      
     <br>
